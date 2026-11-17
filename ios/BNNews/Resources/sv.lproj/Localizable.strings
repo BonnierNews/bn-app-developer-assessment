@@ -1,0 +1,7 @@
+"news.title" = "Senaste nytt";
+"error.message" = "Det gick inte att hämta nyheterna.";
+"retry" = "Försök igen";
+"empty.message" = "Det finns inga nyheter just nu.";
+"premium.badge" = "Plus";
+"published.today %@" = "Idag %@";
+"published.yesterday %@" = "Igår %@";
