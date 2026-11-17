@@ -1,0 +1,326 @@
+{
+  "categories": [
+    {
+      "slug": "sverige",
+      "name": "Sverige"
+    },
+    {
+      "slug": "varlden",
+      "name": "Världen"
+    },
+    {
+      "slug": "ekonomi",
+      "name": "Ekonomi"
+    },
+    {
+      "slug": "sport",
+      "name": "Sport"
+    },
+    {
+      "slug": "kultur",
+      "name": "Kultur"
+    }
+  ],
+  "articles": [
+    {
+      "id": "art-001",
+      "category": "sverige",
+      "title": "Regeringen presenterar ny plan för bostadsbyggandet",
+      "lead": "Målet är 300 000 nya bostäder till 2030. Oppositionen kallar förslaget orealistiskt.",
+      "imageUrl": "https://picsum.photos/seed/bn1/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/1",
+      "ageMinutes": 4
+    },
+    {
+      "id": "art-002",
+      "category": "sport",
+      "title": "Dramatisk upphämtning när Sverige tog VM-brons",
+      "lead": "Två mål på de sista fem minuterna vände matchen mot Finland.",
+      "imageUrl": "https://picsum.photos/seed/bn2/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/2",
+      "ageMinutes": 23
+    },
+    {
+      "id": "art-003",
+      "category": "ekonomi",
+      "title": "Riksbanken lämnar styrräntan oförändrad",
+      "lead": "Inflationen ligger nära målet men osäkerheten i omvärlden är fortsatt stor.",
+      "imageUrl": "https://picsum.photos/seed/bn3/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/3",
+      "ageMinutes": 47
+    },
+    {
+      "id": "art-004",
+      "category": "varlden",
+      "title": "Klimatmötet avslutat utan gemensam slutdeklaration",
+      "lead": "Förhandlingarna strandade på frågan om finansiering till utvecklingsländer.",
+      "imageUrl": "https://picsum.photos/seed/bn4/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/4",
+      "ageMinutes": 59
+    },
+    {
+      "id": "art-005",
+      "category": "kultur",
+      "title": "Augustpriset 2026: Här är de nominerade",
+      "lead": "Sex debutanter finns bland de nominerade i årets skönlitterära klass.",
+      "imageUrl": "https://picsum.photos/seed/bn5/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/5",
+      "ageMinutes": 61
+    },
+    {
+      "id": "art-006",
+      "category": "sverige",
+      "title": "Snökaos i norra Sverige – tågtrafiken inställd",
+      "lead": "Trafikverket uppmanar resenärer att stanna hemma under tisdagen.",
+      "imageUrl": null,
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/6",
+      "ageMinutes": 95
+    },
+    {
+      "id": "art-007",
+      "category": "ekonomi",
+      "title": "Bopriserna steg för tredje månaden i rad",
+      "lead": "Störst uppgång syns i Göteborgsregionen, enligt färsk statistik.",
+      "imageUrl": "https://picsum.photos/seed/bn7/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/7",
+      "ageMinutes": 130
+    },
+    {
+      "id": "art-008",
+      "category": "sport",
+      "title": "Allsvenskan avgjord i sista omgången",
+      "lead": "Guldet säkrades efter en nervös avslutning på en fullsatt arena.",
+      "imageUrl": "https://picsum.photos/seed/bn8/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/8",
+      "ageMinutes": 185
+    },
+    {
+      "id": "art-009",
+      "category": "varlden",
+      "title": "Valet i Brasilien går till en andra omgång",
+      "lead": "Ingen kandidat nådde över 50 procent av rösterna.",
+      "imageUrl": "https://picsum.photos/seed/bn9/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/9",
+      "ageMinutes": 240
+    },
+    {
+      "id": "art-010",
+      "category": "kultur",
+      "title": "Stor ABBA-utställning öppnar i London",
+      "lead": "Utställningen visar kostymer och manus som aldrig tidigare visats.",
+      "imageUrl": "https://picsum.photos/seed/bn10/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/10",
+      "ageMinutes": 330
+    },
+    {
+      "id": "art-011",
+      "category": "sverige",
+      "title": "Skolverket vill ha mer läsning på schemat",
+      "lead": "Förslaget innebär en timme extra svenska i veckan för lågstadiet.",
+      "imageUrl": "https://picsum.photos/seed/bn11/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/11",
+      "ageMinutes": 420
+    },
+    {
+      "id": "art-012",
+      "category": "ekonomi",
+      "title": "Techbolaget varslar 400 anställda i Stockholm",
+      "lead": "Bolaget hänvisar till minskad efterfrågan och höga räntekostnader.",
+      "imageUrl": "https://picsum.photos/seed/bn12/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/12",
+      "ageMinutes": 600
+    },
+    {
+      "id": "art-013",
+      "category": "sport",
+      "title": "Svensk seger i Vasaloppets premiär för stafett",
+      "lead": "Laget från Mora vann med 40 sekunders marginal.",
+      "imageUrl": null,
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/13",
+      "ageMinutes": 780
+    },
+    {
+      "id": "art-014",
+      "category": "varlden",
+      "title": "EU enas om ny migrationspakt",
+      "lead": "Pakten träder i kraft om två år och påverkar alla medlemsländer.",
+      "imageUrl": "https://picsum.photos/seed/bn14/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/14",
+      "ageMinutes": 1100
+    },
+    {
+      "id": "art-015",
+      "category": "kultur",
+      "title": "Recension: Årets julkalender är en fullträff",
+      "lead": "Charmig, rolig och oväntat rörande – barnen kommer att älska den.",
+      "imageUrl": "https://picsum.photos/seed/bn15/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/15",
+      "ageMinutes": 1380
+    },
+    {
+      "id": "art-016",
+      "category": "sverige",
+      "title": "Polisen: Ökad narkotikahandel via sociala medier",
+      "lead": "Myndigheten vill få större möjligheter att följa digitala spår.",
+      "imageUrl": "https://picsum.photos/seed/bn16/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/16",
+      "ageMinutes": 1500
+    },
+    {
+      "id": "art-017",
+      "category": "ekonomi",
+      "title": "Kronan stärks mot euron",
+      "lead": "Analytiker tror att förstärkningen håller i sig under våren.",
+      "imageUrl": "https://picsum.photos/seed/bn17/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/17",
+      "ageMinutes": 1700
+    },
+    {
+      "id": "art-018",
+      "category": "sport",
+      "title": "Zlatan om framtiden: ”Jag är inte klar med fotbollen”",
+      "lead": "Den tidigare landslagsstjärnan öppnar för en ny roll i Milan.",
+      "imageUrl": "https://picsum.photos/seed/bn18/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/18",
+      "ageMinutes": 2000
+    },
+    {
+      "id": "art-019",
+      "category": "varlden",
+      "title": "Jordbävning skakar Japans västkust",
+      "lead": "Inga uppgifter om skadade, men tsunamivarning utfärdades kortvarigt.",
+      "imageUrl": "https://picsum.photos/seed/bn19/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/19",
+      "ageMinutes": 2600
+    },
+    {
+      "id": "art-020",
+      "category": "kultur",
+      "title": "Svensk film tävlar i Cannes",
+      "lead": "Regissörens tredje långfilm är uttagen till huvudtävlingen.",
+      "imageUrl": null,
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/20",
+      "ageMinutes": 2900
+    },
+    {
+      "id": "art-021",
+      "category": "sverige",
+      "title": "Ny mätning: Så många litar på public service",
+      "lead": "Förtroendet har sjunkit två procentenheter sedan förra året.",
+      "imageUrl": "https://picsum.photos/seed/bn21/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/21",
+      "ageMinutes": 3300
+    },
+    {
+      "id": "art-022",
+      "category": "ekonomi",
+      "title": "Matpriserna sjunker för första gången på tre år",
+      "lead": "Främst är det mejerivaror och grönsaker som blivit billigare.",
+      "imageUrl": "https://picsum.photos/seed/bn22/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/22",
+      "ageMinutes": 4000
+    },
+    {
+      "id": "art-023",
+      "category": "sport",
+      "title": "Tennisstjärnan tvingas lämna turneringen",
+      "lead": "En skada i handleden stoppar fortsatt spel inför finalen.",
+      "imageUrl": "https://picsum.photos/seed/bn23/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/23",
+      "ageMinutes": 4500
+    },
+    {
+      "id": "art-024",
+      "category": "varlden",
+      "title": "Historiskt fredsavtal undertecknat",
+      "lead": "Parterna har förhandlat i över två år med Norge som medlare.",
+      "imageUrl": "https://picsum.photos/seed/bn24/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/24",
+      "ageMinutes": 5200
+    },
+    {
+      "id": "art-025",
+      "category": "kultur",
+      "title": "Kulturhuset stängs för renovering",
+      "lead": "Huset återöppnar först hösten 2028 efter en omfattande ombyggnad.",
+      "imageUrl": "https://picsum.photos/seed/bn25/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/25",
+      "ageMinutes": 6100
+    },
+    {
+      "id": "art-026",
+      "category": "sverige",
+      "title": "Rekordmånga sökte till polisutbildningen",
+      "lead": "Över 12 000 personer sökte till höstens utbildning.",
+      "imageUrl": "https://picsum.photos/seed/bn26/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/26",
+      "ageMinutes": 7000
+    },
+    {
+      "id": "art-027",
+      "category": "ekonomi",
+      "title": "Bankerna sänker bolåneräntan",
+      "lead": "Den rörliga räntan sänks med 0,1 procentenheter från måndag.",
+      "imageUrl": null,
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/27",
+      "ageMinutes": 8200
+    },
+    {
+      "id": "art-028",
+      "category": "sport",
+      "title": "Landslagets nya förbundskapten presenterad",
+      "lead": "Han tar över efter en svag kvalificering till mästerskapet.",
+      "imageUrl": "https://picsum.photos/seed/bn28/800/450",
+      "isPremium": true,
+      "url": "https://www.example.com/artikel/28",
+      "ageMinutes": 9500
+    },
+    {
+      "id": "art-029",
+      "category": "varlden",
+      "title": "Skogsbränder sprider sig i Kalifornien",
+      "lead": "Tusentals invånare har evakuerats under natten.",
+      "imageUrl": "https://picsum.photos/seed/bn29/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/29",
+      "ageMinutes": 10800
+    },
+    {
+      "id": "art-030",
+      "category": "kultur",
+      "title": "Musikalen slår publikrekord på Göta Lejon",
+      "lead": "Över 300 000 besökare har sett föreställningen sedan premiären.",
+      "imageUrl": "https://picsum.photos/seed/bn30/800/450",
+      "isPremium": false,
+      "url": "https://www.example.com/artikel/30",
+      "ageMinutes": 12500
+    }
+  ]
+}
