@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">BN Nyheter</string>
+    <string name="news_title">Senaste nytt</string>
+    <string name="error_message">Det gick inte att hämta nyheterna.</string>
+    <string name="retry">Försök igen</string>
+    <string name="empty_message">Det finns inga nyheter just nu.</string>
+    <string name="premium_badge">Plus</string>
+    <string name="published_today">Idag %1$s</string>
+    <string name="published_yesterday">Igår %1$s</string>
+</resources>
