@@ -1,0 +1,55 @@
+# Union of the subproject .gitignore files. Anchored patterns are prefixed
+# with their subproject path so they don't match at the repo root.
+
+# Shared
+.DS_Store
+.idea/
+*.iml
+.kotlin/
+build/
+node_modules/
+npm-debug.*
+.env
+
+# Android
+.gradle/
+local.properties
+captures/
+
+# iOS
+xcuserdata/
+DerivedData/
+*.xcuserstate
+
+# API
+/api/coverage
+/api/*.tgz
+/api/public
+/api/config/_revision
+.tern-port
+.tern-project
+.eslintcache
+.tags
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+
+# React Native
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+.metro-health-check*
+yarn-debug.*
+yarn-error.*
+.env*.local
+*.tsbuildinfo
+/react-native/ios
+/react-native/android
