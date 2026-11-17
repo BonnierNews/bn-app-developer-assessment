@@ -26,6 +26,7 @@ DerivedData/
 /api/*.tgz
 /api/public
 /api/config/_revision
+/api/logs/**/*.log
 .tern-port
 .tern-project
 .eslintcache
