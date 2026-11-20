@@ -1,9 +1,7 @@
 import Foundation
-import Observation
 
 @MainActor
-@Observable
-final class NewsViewModel {
+final class NewsViewModel: ObservableObject {
     enum State: Equatable {
         case loading
         case error
@@ -12,7 +10,7 @@ final class NewsViewModel {
 
     static let pageSize = 20
 
-    private(set) var state: State = .loading
+    @Published private(set) var state: State = .loading
     private let api: NewsAPI
 
     init(api: NewsAPI) {

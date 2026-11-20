@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct NewsView: View {
-    @State var viewModel: NewsViewModel
+    @StateObject var viewModel: NewsViewModel
     @Environment(\.openURL) private var openURL
     private let formatter = PublishedTimeFormatter()
 
