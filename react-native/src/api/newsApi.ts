@@ -27,11 +27,18 @@ export type NewsPage = {
 type NewsQuery = {
   page: number;
   pageSize: number;
+  category?: string;
 };
 
-export async function fetchNews({ page, pageSize }: NewsQuery, signal?: AbortSignal): Promise<NewsPage> {
+export async function fetchNews({ page, pageSize, category }: NewsQuery, signal?: AbortSignal): Promise<NewsPage> {
   const params = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+  if (category) params.set('category', category);
   return get<NewsPage>(`/api/news?${params}`, signal);
+}
+
+export async function fetchCategories(signal?: AbortSignal): Promise<Category[]> {
+  const { items } = await get<{ items: Category[] }>('/api/categories', signal);
+  return items;
 }
 
 async function get<T>(path: string, signal?: AbortSignal): Promise<T> {

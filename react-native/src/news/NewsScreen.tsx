@@ -1,8 +1,19 @@
-import { useCallback } from 'react';
-import { ActivityIndicator, FlatList, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  AppState,
+  Linking,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import type { Teaser } from '../api/newsApi';
+import type { Category, Teaser } from '../api/newsApi';
+import { API_BASE_URL } from '../config';
 import { strings } from '../strings';
 import { isOpenableArticleUrl } from './articleLinks';
 import { formatPublishedTime } from './publishedTime';
@@ -10,7 +21,20 @@ import { TeaserCard } from './TeaserCard';
 import { useNews } from './useNews';
 
 export function NewsScreen() {
-  const { state, reload, refresh } = useNews();
+  const { state, selectedCategory, reload, refresh, selectCategory } = useNews();
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/categories`)
+      .then((response) => response.json())
+      .then((json) => setCategories(json.items));
+  }, []);
+
+  useEffect(() => {
+    AppState.addEventListener('change', (nextState) => {
+      if (nextState === 'active') refresh();
+    });
+  }, [refresh]);
 
   const openArticle = useCallback((teaser: Teaser) => {
     if (isOpenableArticleUrl(teaser.url)) Linking.openURL(teaser.url);
@@ -31,23 +55,56 @@ export function NewsScreen() {
         </View>
       )}
       {state.status === 'content' && (
-        <FlatList
-          data={state.teasers}
-          keyExtractor={(teaser) => teaser.id}
-          renderItem={({ item }) => (
+        <ScrollView
+          contentContainerStyle={styles.list}
+          refreshControl={<RefreshControl refreshing={state.isRefreshing} onRefresh={refresh} />}
+        >
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            <Chip
+              label={strings.allCategories}
+              selected={selectedCategory.current === undefined}
+              onPress={() => selectCategory(undefined)}
+            />
+            {categories.map((category) => (
+              <Chip
+                key={category.slug}
+                label={category.name}
+                selected={selectedCategory.current === category.slug}
+                onPress={() => selectCategory(category.slug)}
+              />
+            ))}
+          </ScrollView>
+          {state.teasers.length === 0 && <Text style={styles.message}>{strings.emptyMessage}</Text>}
+          {state.teasers.map((teaser, index) => (
             <TeaserCard
-              teaser={item}
-              publishedLabel={formatPublishedTime(item.publishedAt, new Date())}
+              key={index}
+              teaser={teaser}
+              publishedLabel={formatPublishedTime(teaser.publishedAt, new Date())}
               onPress={openArticle}
             />
-          )}
-          contentContainerStyle={styles.list}
-          refreshing={state.isRefreshing}
-          onRefresh={refresh}
-          ListEmptyComponent={<Text style={styles.message}>{strings.emptyMessage}</Text>}
-        />
+          ))}
+        </ScrollView>
       )}
     </SafeAreaView>
+  );
+}
+
+type ChipProps = {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+};
+
+function Chip({ label, selected, onPress }: ChipProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      onPress={onPress}
+      style={[styles.chip, selected && styles.chipSelected]}
+    >
+      <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -59,4 +116,9 @@ const styles = StyleSheet.create({
   button: { backgroundColor: '#0a58ca', paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
   buttonText: { color: '#fff', fontWeight: '600' },
   list: { padding: 16, gap: 16 },
+  chips: { gap: 8 },
+  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16, backgroundColor: '#f2f2f5' },
+  chipSelected: { backgroundColor: '#0a58ca' },
+  chipText: { fontSize: 14, fontWeight: '600', color: '#333' },
+  chipTextSelected: { color: '#fff' },
 });
