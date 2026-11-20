@@ -19,14 +19,20 @@ class HttpNewsApi(
     private val baseUrl = baseUrl.toHttpUrl()
     private val json = Json { ignoreUnknownKeys = true }
 
-    override suspend fun fetchNews(page: Int, pageSize: Int): NewsPage {
+    override suspend fun fetchNews(page: Int, pageSize: Int, category: String?): NewsPage {
         val url = baseUrl.newBuilder()
             .addPathSegments("api/news")
             .addQueryParameter("page", page.toString())
             .addQueryParameter("pageSize", pageSize.toString())
+            .apply { category?.let { addQueryParameter("category", it) } }
             .build()
         val dto = json.decodeFromString<NewsPageDto>(get(url))
         return NewsPage(items = dto.items.map { it.toTeaser() }, page = dto.page, hasMore = dto.hasMore)
+    }
+
+    override suspend fun fetchCategories(): List<Category> {
+        val url = baseUrl.newBuilder().addPathSegments("api/categories").build()
+        return json.decodeFromString<CategoriesDto>(get(url)).items.map { it.toCategory() }
     }
 
     private suspend fun get(url: HttpUrl): String = withContext(Dispatchers.IO) {
@@ -39,6 +45,9 @@ class HttpNewsApi(
 
 @Serializable
 private data class NewsPageDto(val items: List<TeaserDto>, val page: Int, val hasMore: Boolean)
+
+@Serializable
+private data class CategoriesDto(val items: List<CategoryDto>)
 
 @Serializable
 private data class CategoryDto(val slug: String, val name: String) {
