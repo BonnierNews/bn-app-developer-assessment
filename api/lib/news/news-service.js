@@ -10,12 +10,18 @@ const categoriesBySlug = new Map(categories.map((category) => [ category.slug, c
 
 export class ValidationError extends Error {}
 
-export function listNews({ page, pageSize }, now = new Date()) {
+export function listCategories() {
+  return categories;
+}
+
+export function listNews({ page, pageSize, category }, now = new Date()) {
   const pageNumber = parsePositiveInt(page, 1, "page");
   const size = parsePositiveInt(pageSize, DEFAULT_PAGE_SIZE, "pageSize");
   if (size > MAX_PAGE_SIZE) throw new ValidationError(`pageSize must be at most ${MAX_PAGE_SIZE}`);
 
-  const matching = [ ...articles ].sort((a, b) => a.ageMinutes - b.ageMinutes);
+  const matching = articles
+    .filter((article) => !category || article.category === category)
+    .sort((a, b) => a.ageMinutes - b.ageMinutes);
   const start = (pageNumber - 1) * size;
 
   return {
