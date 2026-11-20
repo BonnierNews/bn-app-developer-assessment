@@ -21,3 +21,7 @@ struct NewsPage: Codable, Equatable {
     let page: Int
     let hasMore: Bool
 }
+
+struct CategoryList: Codable, Equatable {
+    let items: [Category]
+}

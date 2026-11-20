@@ -1,7 +1,8 @@
 import Foundation
 
 protocol NewsAPI: Sendable {
-    func fetchNews(page: Int, pageSize: Int) async throws -> NewsPage
+    func fetchNews(page: Int, pageSize: Int, category: String?) async throws -> NewsPage
+    func fetchCategories() async throws -> [Category]
 }
 
 enum NewsAPIError: Error, Equatable {
@@ -13,18 +14,27 @@ struct HTTPNewsAPI: NewsAPI {
     let baseURL: URL
     var session: URLSession = .shared
 
-    func fetchNews(page: Int, pageSize: Int) async throws -> NewsPage {
-        try await get("api/news", queryItems: [
+    func fetchNews(page: Int, pageSize: Int, category: String?) async throws -> NewsPage {
+        var queryItems = [
             URLQueryItem(name: "page", value: String(page)),
             URLQueryItem(name: "pageSize", value: String(pageSize)),
-        ])
+        ]
+        if let category {
+            queryItems.append(URLQueryItem(name: "category", value: category))
+        }
+        return try await get("api/news", queryItems: queryItems)
+    }
+
+    func fetchCategories() async throws -> [Category] {
+        let list: CategoryList = try await get("api/categories", queryItems: [])
+        return list.items
     }
 
     private func get<T: Decodable>(_ path: String, queryItems: [URLQueryItem]) async throws -> T {
         guard var components = URLComponents(url: baseURL.appending(path: path), resolvingAgainstBaseURL: false) else {
             throw NewsAPIError.invalidURL
         }
-        components.queryItems = queryItems
+        components.queryItems = queryItems.isEmpty ? nil : queryItems
         guard let url = components.url else { throw NewsAPIError.invalidURL }
 
         let (data, response) = try await session.data(from: url)
