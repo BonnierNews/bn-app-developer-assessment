@@ -36,21 +36,14 @@ export function useNews() {
     fetchFirstPage();
   }, [state.status, fetchFirstPage]);
 
-  const selectCategory = useCallback(async (category?: string) => {
+  const selectCategory = useCallback((category?: string) => {
     selectedCategory.current = category;
-    dispatch({ type: 'refresh' });
-    try {
-      const page = await fetchNews({ page: 1, pageSize: PAGE_SIZE, category });
-      dispatch({ type: 'loaded', teasers: page.items });
-    } catch {
-      dispatch({ type: 'failed' });
-    }
   }, []);
 
   useEffect(() => {
     fetchFirstPage();
     return () => controllerRef.current?.abort();
-  }, [fetchFirstPage]);
+  }, [fetchFirstPage, selectedCategory]);
 
   return { state, selectedCategory, reload, refresh, selectCategory };
 }
