@@ -1,15 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  AppState,
-  Linking,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ActivityIndicator, AppState, FlatList, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { Category, Teaser } from '../api/newsApi';
@@ -55,35 +45,44 @@ export function NewsScreen() {
         </View>
       )}
       {state.status === 'content' && (
-        <ScrollView
-          contentContainerStyle={styles.list}
-          refreshControl={<RefreshControl refreshing={state.isRefreshing} onRefresh={refresh} />}
-        >
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-            <Chip
-              label={strings.allCategories}
-              selected={selectedCategory.current === undefined}
-              onPress={() => selectCategory(undefined)}
-            />
-            {categories.map((category) => (
-              <Chip
-                key={category.slug}
-                label={category.name}
-                selected={selectedCategory.current === category.slug}
-                onPress={() => selectCategory(category.slug)}
-              />
-            ))}
-          </ScrollView>
-          {state.teasers.length === 0 && <Text style={styles.message}>{strings.emptyMessage}</Text>}
-          {state.teasers.map((teaser, index) => (
+        <FlatList
+          data={state.teasers}
+          keyExtractor={(teaser) => teaser.id}
+          renderItem={({ item }) => (
             <TeaserCard
-              key={index}
-              teaser={teaser}
-              publishedLabel={formatPublishedTime(teaser.publishedAt, new Date())}
+              teaser={item}
+              publishedLabel={formatPublishedTime(item.publishedAt, new Date())}
               onPress={openArticle}
             />
-          ))}
-        </ScrollView>
+          )}
+          contentContainerStyle={styles.list}
+          refreshing={state.isRefreshing}
+          onRefresh={refresh}
+          ListHeaderComponent={
+            <FlatList
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              data={categories}
+              keyExtractor={(category) => category.slug}
+              renderItem={({ item }) => (
+                <Chip
+                  label={item.name}
+                  selected={selectedCategory.current === item.slug}
+                  onPress={() => selectCategory(item.slug)}
+                />
+              )}
+              ListHeaderComponent={
+                <Chip
+                  label={strings.allCategories}
+                  selected={selectedCategory.current === undefined}
+                  onPress={() => selectCategory(undefined)}
+                />
+              }
+              contentContainerStyle={styles.chips}
+            />
+          }
+          ListEmptyComponent={<Text style={styles.message}>{strings.emptyMessage}</Text>}
+        />
       )}
     </SafeAreaView>
   );
