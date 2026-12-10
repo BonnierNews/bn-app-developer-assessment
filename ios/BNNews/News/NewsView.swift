@@ -33,7 +33,7 @@ struct NewsView: View {
             }
         default:
             ScrollView {
-                VStack(spacing: 16) {
+                LazyVStack(spacing: 16) {
                     CategoryChips(categories: categories) { slug in
                         Task { await viewModel.selectCategory(slug) }
                     }
@@ -51,8 +51,7 @@ struct NewsView: View {
         case .content(let teasers) where teasers.isEmpty:
             ContentUnavailableView("empty.message", systemImage: "newspaper")
         case .content(let teasers):
-            ForEach(teasers.indices, id: \.self) { index in
-                let teaser = teasers[index]
+            ForEach(teasers) { teaser in
                 Button {
                     if let url = ArticleLinks.openableURL(from: teaser.url) { openURL(url) }
                 } label: {

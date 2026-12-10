@@ -8,10 +8,10 @@ struct CategoryChips: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            LazyHStack(spacing: 8) {
                 chip(Text("category.all"), slug: nil)
-                ForEach(categories, id: \.slug) { category in
-                    chip(Text(category.name), slug: category.slug)
+                ForEach(categories.indices, id: \.self) { index in
+                    chip(Text(categories[index].name), slug: categories[index].slug)
                 }
             }
         }
