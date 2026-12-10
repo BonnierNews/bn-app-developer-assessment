@@ -3,6 +3,7 @@ import SwiftUI
 struct NewsView: View {
     @StateObject var viewModel: NewsViewModel
     @Environment(\.openURL) private var openURL
+    @State private var categories: [Category] = []
     private let formatter = PublishedTimeFormatter()
 
     var body: some View {
@@ -11,13 +12,16 @@ struct NewsView: View {
                 .navigationTitle("news.title")
         }
         .task { await viewModel.load() }
+        .onAppear {
+            Task {
+                categories = (try? await HTTPNewsAPI(baseURL: AppConfig.apiBaseURL).fetchCategories()) ?? []
+            }
+        }
     }
 
     @ViewBuilder
     private var content: some View {
         switch viewModel.state {
-        case .loading:
-            ProgressView()
         case .error:
             ContentUnavailableView {
                 Text("error.message")
@@ -27,23 +31,37 @@ struct NewsView: View {
                 }
                 .buttonStyle(.borderedProminent)
             }
-        case .content(let teasers) where teasers.isEmpty:
-            ContentUnavailableView("empty.message", systemImage: "newspaper")
-        case .content(let teasers):
+        default:
             ScrollView {
                 LazyVStack(spacing: 16) {
-                    ForEach(teasers) { teaser in
-                        Button {
-                            if let url = ArticleLinks.openableURL(from: teaser.url) { openURL(url) }
-                        } label: {
-                            TeaserRow(teaser: teaser, publishedLabel: formatter.label(for: teaser.publishedAt))
-                        }
-                        .buttonStyle(.plain)
+                    CategoryChips(categories: categories) { slug in
+                        Task { await viewModel.selectCategory(slug) }
                     }
+                    list
                 }
                 .padding(16)
             }
             .refreshable { await viewModel.refresh() }
+        }
+    }
+
+    @ViewBuilder
+    private var list: some View {
+        switch viewModel.state {
+        case .content(let teasers) where teasers.isEmpty:
+            ContentUnavailableView("empty.message", systemImage: "newspaper")
+        case .content(let teasers):
+            ForEach(teasers) { teaser in
+                Button {
+                    if let url = ArticleLinks.openableURL(from: teaser.url) { openURL(url) }
+                } label: {
+                    TeaserRow(teaser: teaser, publishedLabel: formatter.label(for: teaser.publishedAt))
+                }
+                .buttonStyle(.plain)
+            }
+        default:
+            ProgressView()
+                .padding(.top, 32)
         }
     }
 }

@@ -5,7 +5,7 @@ likvärdiga klienter:
 
 | Mapp | Innehåll |
 |------|----------|
-| `api/` | Node.js/Express-backend som levererar nyheter som JSON |
+| `api/` | Node.js/Express-backend som levererar nyheter och kategorier som JSON |
 | `android/` | Android-app i Kotlin och Jetpack Compose |
 | `ios/` | iOS-app i Swift och SwiftUI |
 | `react-native/` | React Native-app (Expo, TypeScript) |
@@ -29,6 +29,7 @@ npm start
 |-----------|-------------|----------|
 | `page` | Sidnummer, börjar på 1 | `1` |
 | `pageSize` | Antal puffar per sida, max 50 | `10` |
+| `category` | Kategorins `slug`, t.ex. `sport` | alla |
 
 ```json
 {
@@ -54,6 +55,12 @@ npm start
 `imageUrl` kan vara `null`. `publishedAt` är alltid UTC i ISO 8601 och räknas fram relativt
 anropstillfället så att datan alltid ser färsk ut. Ogiltiga parametrar ger `400` med
 `{ "error": "…" }`.
+
+### `GET /api/categories`
+
+```json
+{ "items": [{ "slug": "sverige", "name": "Sverige" }, …] }
+```
 
 ## Android
 

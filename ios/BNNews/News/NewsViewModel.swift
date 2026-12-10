@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 @MainActor
 final class NewsViewModel: ObservableObject {
@@ -12,9 +13,17 @@ final class NewsViewModel: ObservableObject {
 
     @Published private(set) var state: State = .loading
     private let api: NewsAPI
+    private var selectedCategory: String?
 
     init(api: NewsAPI) {
         self.api = api
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            Task { await self.refresh() }
+        }
     }
 
     func load() async {
@@ -35,7 +44,12 @@ final class NewsViewModel: ObservableObject {
         }
     }
 
+    func selectCategory(_ slug: String?) async {
+        selectedCategory = slug
+        await load()
+    }
+
     private func fetchFirstPage() async throws -> [Teaser] {
-        try await api.fetchNews(page: 1, pageSize: Self.pageSize).items
+        try await api.fetchNews(page: 1, pageSize: Self.pageSize, category: selectedCategory).items
     }
 }
