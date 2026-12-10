@@ -2,16 +2,17 @@ package se.bonniernews.news.ui
 
 import android.net.ConnectivityManager
 import android.net.Network
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -23,7 +24,6 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -96,47 +96,49 @@ private fun TeaserList(
 ) {
     val formatter = remember { PublishedTimeFormatter(Clock.systemDefaultZone()) }
 
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        CategoryChips(categories = categories, selected = selected, onSelect = onSelectCategory)
-
-        if (teasers.isEmpty()) {
-            Text(
-                text = stringResource(R.string.empty_message),
-                modifier = Modifier.fillMaxWidth().padding(24.dp),
-            )
+        item {
+            CategoryChips(categories = categories, selected = selected, onSelect = onSelectCategory)
         }
 
-        teasers.forEachIndexed { index, teaser ->
-            key(index) {
-                TeaserCard(
-                    teaser = teaser,
-                    publishedLabel = formatter.format(teaser.publishedAt),
-                    onClick = { onOpenArticle(teaser) },
-                    modifier = Modifier.padding(horizontal = 16.dp),
+        if (teasers.isEmpty()) {
+            item {
+                Text(
+                    text = stringResource(R.string.empty_message),
+                    modifier = Modifier.fillMaxWidth().padding(24.dp),
                 )
             }
+        }
+
+        items(teasers, key = { it.id }) { teaser ->
+            TeaserCard(
+                teaser = teaser,
+                publishedLabel = formatter.format(teaser.publishedAt),
+                onClick = { onOpenArticle(teaser) },
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
         }
     }
 }
 
 @Composable
 private fun CategoryChips(categories: List<Category>, selected: String?, onSelect: (String?) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+    LazyRow(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        FilterChip(
-            selected = selected == null,
-            onClick = { onSelect(null) },
-            label = { Text(stringResource(R.string.category_all)) },
-        )
-        categories.forEach { category ->
+        item {
+            FilterChip(
+                selected = selected == null,
+                onClick = { onSelect(null) },
+                label = { Text(stringResource(R.string.category_all)) },
+            )
+        }
+        itemsIndexed(categories, key = { index, _ -> index }) { _, category ->
             FilterChip(
                 selected = selected == category.slug,
                 onClick = { onSelect(category.slug) },
