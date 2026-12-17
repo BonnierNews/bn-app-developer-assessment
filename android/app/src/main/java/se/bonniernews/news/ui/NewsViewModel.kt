@@ -29,6 +29,7 @@ class NewsViewModel(private val api: NewsApi) : ViewModel() {
     val state: StateFlow<NewsUiState> = _state.asStateFlow()
 
     private var loadJob: Job? = null
+    private var selectedCategory: String? = null
 
     init {
         load()
@@ -45,11 +46,24 @@ class NewsViewModel(private val api: NewsApi) : ViewModel() {
         load()
     }
 
+    fun selectCategory(slug: String?) {
+        selectedCategory = slug
+        _state.value = NewsUiState.Loading
+        viewModelScope.launch {
+            try {
+                val page = api.fetchNews(page = 1, pageSize = PAGE_SIZE, category = selectedCategory)
+                _state.value = NewsUiState.Content(page.items)
+            } catch (e: Exception) {
+                _state.value = NewsUiState.Error
+            }
+        }
+    }
+
     private fun load() {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             try {
-                val page = api.fetchNews(page = 1, pageSize = PAGE_SIZE)
+                val page = api.fetchNews(page = 1, pageSize = PAGE_SIZE, category = selectedCategory)
                 _state.value = NewsUiState.Content(page.items)
             } catch (e: CancellationException) {
                 throw e

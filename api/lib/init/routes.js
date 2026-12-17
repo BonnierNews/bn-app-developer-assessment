@@ -1,4 +1,4 @@
-import { listNews, ValidationError } from "../news/news-service.js";
+import { listCategories, listNews, ValidationError } from "../news/news-service.js";
 
 export function routes(app) {
   app.get("/", (req, res) => {
@@ -7,10 +7,14 @@ export function routes(app) {
     );
   });
 
+  app.get("/api/categories", (req, res) => {
+    res.json({ items: listCategories() });
+  });
+
   app.get("/api/news", (req, res) => {
-    const { page, pageSize } = req.query;
+    const { page, pageSize, category } = req.query;
     try {
-      res.json(listNews({ page, pageSize }));
+      res.json(listNews({ page, pageSize, category }));
     } catch (error) {
       if (!(error instanceof ValidationError)) throw error;
       res.status(400).json({ error: error.message });
